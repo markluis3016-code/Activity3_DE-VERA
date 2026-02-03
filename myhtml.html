@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My JS Practice</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <div class="container">
+    <div class="box">
+      <h1>My JS Practice</h1>
+      
+      <div class="box-section">
+        <h3>Greeting</h3>
+        <button onclick="sayHello()">Say Hello</button>
+      </div>
+
+      <div class="box-section">
+        <h3>Input</h3>
+        <input type="text" id="userInput" placeholder="Type something">
+        <button onclick="showInput()">Show Input</button>
+        <p id="output"></p>
+      </div>
+    </div>
+
+    <p id="hoverText">Hover over me!</p>
+  </div>
+
+  <!-- Popup Modal -->
+  <div id="popup" class="popup-overlay">
+    <div class="popup-content">
+      <button class="popup-close" onclick="closePopup()">×</button>
+      <div class="popup-text">If you move you are Gay!</div>
+    </div>
+  </div>
+
+  <!-- Embedded JavaScript -->
+  <script>
+    function sayHello() {
+      let button = event.target;
+      button.classList.add('clicked');
+      setTimeout(() => button.classList.remove('clicked'), 600);
+      changeBackgroundColor();
+      showPopup();
+    }
+
+    function changeBackgroundColor() {
+      const colors = [
+        'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+        'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+        'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+        'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+        'linear-gradient(135deg, #30cfd0 0%, #330867 100%)',
+        'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+        'linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%)',
+        'linear-gradient(135deg, #2e2e78 0%, #662d8c 100%)',
+        'linear-gradient(135deg, #20bf6b 0%, #011f4b 100%)'
+      ];
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      document.body.style.background = randomColor;
+    }
+
+    function showPopup() {
+      document.getElementById('popup').style.display = 'flex';
+      document.getElementById('popup').classList.add('show');
+    }
+
+    function closePopup() {
+      let popup = document.getElementById('popup');
+      popup.classList.remove('show');
+      setTimeout(() => popup.style.display = 'none', 300);
+    }
+
+    document.getElementById('popup').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closePopup();
+      }
+    });
+
+    function showInput() {
+      let text = document.getElementById("userInput").value;
+      if (text.toLowerCase() === "killui") {
+        document.getElementById("output").innerText = "The Strongest";
+      } else {
+        document.getElementById("output").innerText = text;
+      }
+    }
+
+    document.getElementById("hoverText").onmouseover = function () {
+      this.style.color = "blue";
+    };
+
+    document.getElementById("hoverText").onmouseout = function () {
+      this.style.color = "black";
+    };
+  </script>
+
+</body>
+</html>
